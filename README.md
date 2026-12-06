@@ -14,8 +14,11 @@ Built with Laravel 13 and [nwidart/laravel-modules](https://github.com/nwidart/l
 | `Modules/Pipeline` | PRIVATE discovery: leads from OpenAlex and ORCID, lead scoring, link checking, publishing and removals |
 | `Modules/Contributions` | The public "Add a scholar" form; submissions go to the private review queue |
 | `Modules/Admin` | Maintainer login, review queue, scholar editing, CSV import, suppression list |
+| `Modules/Connect` | Researchers saying what they are open to (mentoring, examining…), after signing in with ORCID; maintainers can only hide entries |
 
 Features depends on Scholars; Catalog depends on both. Pipeline, Contributions and Admin depend on Scholars. One shared Vite build in `resources/` styles every module (Tailwind scans `Modules/**/resources/views`).
+
+Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md). Scholars are added through the form on the site, never through GitHub.
 
 ## Run locally
 
