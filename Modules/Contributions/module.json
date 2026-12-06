@@ -1,0 +1,11 @@
+{
+    "name": "Contributions",
+    "alias": "contributions",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Contributions\\Providers\\ContributionsServiceProvider"
+    ],
+    "files": []
+}

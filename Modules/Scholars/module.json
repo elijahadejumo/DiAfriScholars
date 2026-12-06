@@ -1,0 +1,11 @@
+{
+    "name": "Scholars",
+    "alias": "scholars",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Scholars\\Providers\\ScholarsServiceProvider"
+    ],
+    "files": []
+}

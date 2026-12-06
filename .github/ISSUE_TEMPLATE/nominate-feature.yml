@@ -1,0 +1,34 @@
+name: Nominate a Scholar of the Month
+description: Suggest a researcher who is already in the directory for a monthly feature.
+title: "Nomination: "
+labels: ["feature-nomination"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nominations are for scholars **already published** in the directory. To add someone new, use the form on the site, never a public issue.
+        A living scholar is featured only after they approve the final text in writing.
+  - type: input
+    id: profile
+    attributes:
+      label: Profile link
+      description: The scholar's DiAfriScholars profile URL.
+      placeholder: https://…/scholars/ada-okafor-example
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this scholar?
+      description: What makes their work worth a wider audience? Link to public sources (papers, news stories, talks). Do not include personal contact details.
+    validations:
+      required: true
+  - type: dropdown
+    id: timing
+    attributes:
+      label: Suggested timing (optional)
+      options:
+        - No preference
+        - Africa Day (May)
+        - Black History Month, US and Canada (February)
+        - Black History Month, UK (October)

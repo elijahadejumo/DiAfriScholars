@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Correct or remove a profile
+    url: https://github.com/elijahadejumo/DiAfriScholars/blob/main/README.md#privacy
+    about: Corrections and removals are handled privately, never in a public issue. See the privacy notice on the site for the contact address.

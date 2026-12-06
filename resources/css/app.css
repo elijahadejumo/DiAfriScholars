@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../Modules/**/resources/views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-serif: 'Source Serif 4', ui-serif, Georgia, 'Times New Roman', serif;
+
+    /* Neutrals: white paper, green-tinted greys. */
+    --color-ink: #14211c;
+    --color-body: #34433d;
+    --color-muted: #5f6e68;
+    --color-line: #e3e8e5;
+    --color-mist: #f6f8f7;
+
+    /* Primary: forest green. */
+    --color-forest-50: #eff6f2;
+    --color-forest-100: #d9ebe1;
+    --color-forest-200: #b3d6c3;
+    --color-forest-300: #82b99c;
+    --color-forest-500: #2f7d57;
+    --color-forest-600: #226b49;
+    --color-forest-700: #1a583c;
+    --color-forest-800: #144631;
+    --color-forest-900: #0e3424;
+
+    /* Secondary: a quiet academic blue for links and data. */
+    --color-ocean-50: #eff4fa;
+    --color-ocean-100: #dbe6f3;
+    --color-ocean-500: #3a6ea5;
+    --color-ocean-600: #2c5b8e;
+    --color-ocean-700: #224873;
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* Scale everything up gently on large monitors so the page never looks
+       lost on a 1920px or 2560px screen. Breakpoints use the browser's
+       default size, so this does not shift them. */
+    @media (min-width: 1800px) {
+        html { font-size: 106.25%; }
+    }
+    @media (min-width: 2400px) {
+        html { font-size: 118.75%; }
+    }
+
+    body {
+        @apply bg-white font-sans text-body;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    h1, h2, h3 {
+        @apply font-serif text-ink;
+        letter-spacing: -0.01em;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-forest-600;
+    }
+
+    ::selection {
+        @apply bg-forest-100 text-forest-900;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 xl:px-10 min-[1800px]:max-w-[96rem];
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold tracking-[0.14em] text-forest-700 uppercase;
+    }
+
+    .link {
+        @apply text-ocean-600 underline decoration-ocean-100 underline-offset-4 transition-colors hover:text-ocean-700 hover:decoration-ocean-500;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors bg-forest-700 text-white hover:bg-forest-800;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors border border-line bg-white text-ink hover:border-forest-300 hover:bg-forest-50;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-sm text-body transition-colors hover:border-forest-300 hover:bg-forest-50 hover:text-forest-800;
+    }
+
+    .tag {
+        @apply inline-flex items-center rounded px-2 py-0.5 text-xs font-medium;
+    }
+
+    .card {
+        @apply rounded-lg border border-line bg-white;
+    }
+
+    .field-label {
+        @apply mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase;
+    }
+
+    .input {
+        @apply block w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-forest-500 focus:ring-2 focus:ring-forest-100 focus:outline-none;
+    }
+
+    .prose-page {
+        @apply max-w-3xl text-[1.0625rem] leading-relaxed text-body;
+    }
+    .prose-page h2 { @apply mt-12 mb-4 text-2xl; }
+    .prose-page h3 { @apply mt-8 mb-2 text-lg; }
+    .prose-page p { @apply mb-4; }
+    .prose-page ul { @apply mb-4 list-disc space-y-1.5 pl-5; }
+    .prose-page ol { @apply mb-4 list-decimal space-y-1.5 pl-5; }
+    .prose-page a { @apply text-ocean-600 underline decoration-ocean-100 underline-offset-4 transition-colors hover:text-ocean-700 hover:decoration-ocean-500; }
+    .prose-page strong { @apply font-semibold text-ink; }
+}
+
+/* Dot map arcs draw in once; still for anyone who prefers reduced motion. */
+.dot-map-flow {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: dot-map-draw 1.4s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+
+@keyframes dot-map-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dot-map-flow { animation: none; stroke-dashoffset: 0; }
+}
