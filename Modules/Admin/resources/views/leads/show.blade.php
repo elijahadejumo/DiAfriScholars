@@ -2,7 +2,7 @@
     use Illuminate\Support\Str;
     use Modules\Scholars\Support\Countries;
 
-    $sourceLabel = ['submission' => 'Form submission', 'orcid' => 'ORCID alumni discovery', 'openalex' => 'OpenAlex discovery', 'csv' => 'CSV upload'][$lead->source] ?? $lead->source;
+    $sourceLabel = ['submission' => 'Form submission', 'orcid' => 'ORCID alumni discovery', 'openalex' => 'OpenAlex discovery', 'committee' => 'Conference committee', 'csv' => 'CSV upload'][$lead->source] ?? $lead->source;
     $search = 'https://duckduckgo.com/?q='.rawurlencode('"'.$lead->name.'" '.($lead->current['organization'] ?? ''));
     $isOpen = in_array($lead->status, ['new', 'deferred'], true);
 @endphp
@@ -96,6 +96,14 @@
                 </div>
                 @if ($lead->works_count)<p class="mt-3 text-muted">{{ number_format($lead->works_count) }} works in OpenAlex.</p>@endif
             </section>
+
+            @if ($lead->source === 'committee' && $lead->notes)
+                <section class="card p-5 text-sm">
+                    <h2 class="font-sans text-sm font-semibold">Conference committee</h2>
+                    <p class="mt-2 whitespace-pre-line text-body">{{ $lead->notes }}</p>
+                    <p class="mt-2 text-xs text-muted">A committee seat is not evidence of an African tie. Check the education and affiliations below.</p>
+                </section>
+            @endif
 
             @if ($lead->source === 'submission' || $lead->source === 'csv')
                 <section class="card p-5 text-sm">

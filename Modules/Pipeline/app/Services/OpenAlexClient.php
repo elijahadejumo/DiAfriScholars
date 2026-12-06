@@ -47,6 +47,22 @@ class OpenAlexClient
         ];
     }
 
+    /**
+     * Authors whose name matches, best matches first.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function search(string $name, int $perPage = 10): array
+    {
+        $response = $this->http()->get('/authors', $this->auth([
+            'search' => $name,
+            'select' => self::AUTHOR_FIELDS,
+            'per_page' => $perPage,
+        ]));
+
+        return $response->successful() ? $response->json('results', []) : [];
+    }
+
     /** @return array<string, mixed>|null */
     public function author(string $id): ?array
     {

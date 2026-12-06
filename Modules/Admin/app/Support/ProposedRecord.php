@@ -84,7 +84,7 @@ class ProposedRecord
                 'year' => $e['end'] ?? null,
             ])->all(),
             'open_to' => [],
-            'homepage' => '',
+            'homepage' => $lead->raw['homepage'] ?? '',
             'photo_url' => $lead->photo_url ?? '',
             'photo_source' => $lead->photo_url ? ($lead->raw['photo_source'] ?? $lead->role_url ?? '') : '',
             'evidence' => $evidence,

@@ -5,6 +5,7 @@ namespace Modules\Pipeline\Providers;
 use Illuminate\Console\Scheduling\Schedule;
 use Modules\Pipeline\Console\DiscoverOrcidAlumni;
 use Modules\Pipeline\Console\EnrichLeads;
+use Modules\Pipeline\Console\ImportCommittees;
 use Modules\Pipeline\Console\ImportOpenAlexLeads;
 use Modules\Pipeline\Console\SuggestPhotos;
 use Nwidart\Modules\Support\ModuleServiceProvider;
@@ -31,6 +32,7 @@ class PipelineServiceProvider extends ModuleServiceProvider
         EnrichLeads::class,
         DiscoverOrcidAlumni::class,
         SuggestPhotos::class,
+        ImportCommittees::class,
     ];
 
     /**

@@ -25,7 +25,7 @@
             <label class="field-label" for="source">Source</label>
             <select id="source" name="source" class="input">
                 <option value="">Any</option>
-                @foreach (['submission' => 'Form submissions', 'orcid' => 'ORCID alumni', 'openalex' => 'OpenAlex', 'csv' => 'CSV upload'] as $v => $l)
+                @foreach (['submission' => 'Form submissions', 'orcid' => 'ORCID alumni', 'openalex' => 'OpenAlex', 'committee' => 'Conference committees', 'csv' => 'CSV upload'] as $v => $l)
                     <option value="{{ $v }}" @selected(request('source') === $v)>{{ $l }}</option>
                 @endforeach
             </select>
@@ -77,7 +77,7 @@
                                 <span class="text-muted">{{ collect($lead->african_ties)->pluck('country')->filter()->unique()->map(fn ($c) => Countries::name($c))->implode(', ') ?: '—' }}</span>
                             @endif
                         </td>
-                        <td class="px-4 py-3 text-muted">{{ ['submission' => 'Form', 'orcid' => 'ORCID alumni', 'openalex' => 'OpenAlex', 'csv' => 'CSV'][$lead->source] ?? $lead->source }}</td>
+                        <td class="px-4 py-3 text-muted">{{ ['submission' => 'Form', 'orcid' => 'ORCID alumni', 'openalex' => 'OpenAlex', 'committee' => 'Committee', 'csv' => 'CSV'][$lead->source] ?? $lead->source }}</td>
                         <td class="px-4 py-3 text-muted">{{ ucfirst($lead->status) }}</td>
                     </tr>
                 @empty

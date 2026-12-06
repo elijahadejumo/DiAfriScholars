@@ -24,10 +24,11 @@ class OrcidClient
         foreach ($response->json('affiliation-group', []) as $group) {
             foreach ($group['summaries'] ?? [] as $summary) {
                 $s = reset($summary);
+                $organization = $s['organization']['name'] ?? '';
                 $out[] = [
                     'role' => $s['role-title'] ?? null,
-                    'organization' => $s['organization']['name'] ?? '',
-                    'country' => $s['organization']['address']['country'] ?? null,
+                    'organization' => $organization,
+                    'country' => self::country($s['organization']['address']['country'] ?? null, $organization),
                     'department' => $s['department-name'] ?? null,
                     'start' => $s['start-date']['year']['value'] ?? null,
                     'end' => $s['end-date']['year']['value'] ?? null,
@@ -36,5 +37,18 @@ class OrcidClient
         }
 
         return $out;
+    }
+
+    /**
+     * ORCID users often pick "SZ" (Eswatini) for Switzerland, whose code is CH.
+     * Correct it when the institution is plainly Swiss, so it is never read as an African tie.
+     */
+    public static function country(?string $code, string $organization): ?string
+    {
+        if ($code === 'SZ' && preg_match('/z(u|ü)rich|\beth\b|epfl|lausanne|gen(e|è)v|\bbern\b|basel|swiss|switzerland|schweiz|suisse|st\.? ?gallen|lugano|fribourg|luzern|lucerne/i', $organization)) {
+            return 'CH';
+        }
+
+        return $code;
     }
 }

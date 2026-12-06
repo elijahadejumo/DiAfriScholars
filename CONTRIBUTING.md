@@ -29,7 +29,7 @@ These apply to every contribution, code included.
 
 ## Setting up locally
 
-You need PHP 8.3 or newer, Composer, and a current Node.js (22 or newer).
+You need PHP 8.4 or newer, Composer, and a current Node.js (22 or newer).
 
 ```bash
 git clone https://github.com/elijahadejumo/DiAfriScholars.git

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DiAfriScholars: What sets us apart</title>
+<!--
+  Source for docs/DiAfriScholars-What-Sets-Us-Apart.pdf.
+  Rebuild:  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+            --no-pdf-header-footer --print-to-pdf=../DiAfriScholars-What-Sets-Us-Apart.pdf index.html
+-->
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-400.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-600.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; src: url(fonts/source-serif-600.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: italic; src: url(fonts/source-serif-400-italic.woff2) format("woff2"); }
+
+:root {
+    --ink: #14211c; --body: #34433d; --muted: #5f6e68; --line: #e3e8e5; --mist: #f6f8f7;
+    --f50: #eff6f2; --f100: #d9ebe1; --f200: #b3d6c3; --f500: #2f7d57; --f600: #226b49; --f700: #1a583c; --f800: #144631; --f900: #0e3424;
+    --o50: #eff4fa; --o100: #dbe6f3; --o500: #3a6ea5; --o600: #2c5b8e; --o700: #224873;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--body); font-size: 10.5pt; line-height: 1.55; }
+h1, h2, h3, .serif { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+.page { width: 210mm; height: 297mm; padding: 20mm 20mm 16mm; position: relative; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.eyebrow { font-size: 7.5pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--f700); }
+.folio { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; }
+.logo { display: flex; align-items: center; gap: 2.5mm; font-family: "Source Serif 4", serif; font-weight: 600; font-size: 13pt; color: var(--f800); }
+.logo b { color: var(--f600); font-weight: 600; }
+.logo .word { display: inline; }
+.mark { width: 8mm; height: 8mm; border-radius: 2mm; background: var(--f700); display: grid; place-items: center; }
+
+/* Cover */
+.cover { background: linear-gradient(180deg, #fff 0%, #fff 55%, var(--mist) 100%); }
+.cover h1 { font-size: 38pt; line-height: 1.06; margin-top: 30mm; max-width: 160mm; }
+.cover h1 em { font-style: italic; font-weight: 400; color: var(--f700); }
+.cover .lede { font-size: 13pt; line-height: 1.5; margin-top: 7mm; max-width: 145mm; color: var(--body); }
+.cover .map { margin-top: 12mm; width: 100%; }
+.legend { display: flex; gap: 6mm; font-size: 8pt; color: var(--muted); margin-top: 2mm; }
+.legend i { display: inline-block; width: 2.4mm; height: 2.4mm; border-radius: 50%; margin-right: 1.5mm; vertical-align: -0.2mm; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 10mm; }
+.fact { border: 1px solid var(--line); background: #fff; border-radius: 3mm; padding: 4.5mm 5mm; }
+.fact .n { font-family: "Source Serif 4", serif; font-weight: 600; font-size: 20pt; color: var(--f700); line-height: 1.1; }
+.fact .t { font-size: 8.5pt; color: var(--muted); margin-top: 1mm; }
+
+/* Sections */
+h2 { font-size: 24pt; line-height: 1.15; margin-top: 3mm; }
+.intro { font-size: 11.5pt; margin-top: 5mm; max-width: 155mm; }
+.quote { margin: 9mm 0; padding: 6mm 8mm; border-left: 1.2mm solid var(--f500); background: var(--f50); border-radius: 0 3mm 3mm 0; font-family: "Source Serif 4", serif; font-style: italic; font-weight: 400; font-size: 15pt; line-height: 1.4; color: var(--f900); }
+.today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 6mm; }
+.today div { border: 1px solid var(--line); border-radius: 3mm; padding: 5mm; }
+.today h3 { font-family: Inter, sans-serif; font-size: 10pt; font-weight: 600; }
+.today p { font-size: 9pt; margin-top: 2mm; color: var(--body); }
+.today .gap { font-size: 8.5pt; color: var(--o700); margin-top: 3mm; padding-top: 2.5mm; border-top: 1px dashed var(--line); }
+.audience { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3mm 8mm; margin-top: 6mm; }
+.audience p { font-size: 9.5pt; padding-left: 4mm; border-left: 0.8mm solid var(--o100); }
+.audience b { color: var(--ink); }
+
+.seven { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm; margin-top: 7mm; }
+.card { border: 1px solid var(--line); border-radius: 3mm; padding: 4.5mm 5.5mm; background: #fff; }
+.card.wide { grid-column: span 2; display: grid; grid-template-columns: 12mm 1fr; gap: 0 4mm; }
+.num { font-family: "Source Serif 4", serif; font-weight: 600; font-size: 22pt; color: var(--f200); line-height: 1; }
+.card h3 { font-size: 13pt; margin-top: 2mm; }
+.card.wide h3 { margin-top: 0; }
+.card p { font-size: 9.3pt; margin-top: 1.5mm; }
+.card .tag { display: inline-block; margin-top: 2.5mm; font-size: 7.5pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--o700); background: var(--o50); border-radius: 1mm; padding: .6mm 2mm; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 7mm; border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; }
+.steps div { padding: 5mm; border-right: 1px solid var(--line); }
+.steps div:last-child { border-right: 0; background: var(--f50); }
+.steps .k { font-size: 7.5pt; font-weight: 600; letter-spacing: .12em; color: var(--f600); }
+.steps h3 { font-family: Inter, sans-serif; font-size: 10.5pt; margin-top: 1.5mm; }
+.steps p { font-size: 8.8pt; margin-top: 1.5mm; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 6mm; font-size: 9pt; border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; }
+th, td { padding: 2.2mm 3.5mm; border-bottom: 1px solid var(--line); text-align: center; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 7.5pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--mist); }
+thead th.us { color: #fff; background: var(--f700); }
+td.us { background: var(--f50); font-weight: 600; color: var(--f800); }
+tr:last-child td { border-bottom: 0; }
+.y { color: var(--f600); font-weight: 600; } .n { color: #a3afa9; } .p { color: var(--o600); }
+.note { font-size: 7.5pt; color: var(--muted); margin-top: 2.5mm; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 6mm; }
+.stats > div { background: var(--mist); border-radius: 3mm; padding: 4.5mm; }
+.stats .n { font-family: "Source Serif 4", serif; font-size: 20pt; font-weight: 600; color: var(--f700); line-height: 1.1; }
+.stats .t { font-size: 8.3pt; color: var(--muted); margin-top: 1mm; }
+.next { margin-top: 5mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.next p { font-size: 9pt; border-top: 0.8mm solid var(--o500); padding-top: 2.5mm; }
+.next b { display: block; color: var(--ink); }
+.cta { margin-top: 8mm; background: var(--f800); color: #e8f2ec; border-radius: 4mm; padding: 8mm 9mm; }
+.cta h2 { color: #fff; font-size: 20pt; margin: 0; }
+.cta .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm 8mm; margin-top: 5mm; }
+.cta b { color: #fff; display: block; font-size: 10pt; }
+.cta p { font-size: 9pt; color: #cfe3d7; }
+.cta .link { margin-top: 6mm; font-size: 10pt; color: #fff; border-top: 1px solid rgba(255,255,255,.2); padding-top: 4mm; }
+
+.cover h1 { margin-top: 13mm; }
+.cover .map { margin-top: 6mm; }
+.cover .quote { margin: 6mm 0 0; }
+.cover .facts { margin-top: 6mm; }
+.compact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.5mm; margin-top: 6mm; }
+.compact .item { display: grid; grid-template-columns: 9mm 1fr; border: 1px solid var(--line); border-radius: 3mm; padding: 4mm 4.5mm; }
+.compact .item.wide { grid-column: span 2; }
+.compact .num { font-size: 15pt; }
+.compact h3 { font-size: 11.5pt; }
+.compact p { font-size: 8.8pt; margin-top: 1mm; }
+.compact .tag { display: inline-block; margin-left: 1.5mm; font-family: Inter, sans-serif; font-size: 6.5pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--o700); background: var(--o50); border-radius: 1mm; padding: .4mm 1.6mm; vertical-align: 1px; }
+.page2 h2 { font-size: 19pt; }
+.page2 .compact { gap: 3mm; margin-top: 5mm; }
+.page2 .compact .item { padding: 3.5mm 4mm; }
+.page2 table { margin-top: 3mm; font-size: 8.4pt; }
+.page2 th, .page2 td { padding: 1.8mm 3mm; }
+.page2 td:first-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ====================== 1. Cover ====================== -->
+<section class="page cover">
+    <div class="logo"><span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><span class="word">DiAfri<b>Scholars</b></span></div>
+
+    <h1>The African research diaspora, <em>found and verified.</em></h1>
+    <p class="lede">An open directory of African researchers and scientists working outside Africa, at every career stage. Every entry links to the public evidence behind it.</p>
+
+    <img class="map" src="world-map.svg" alt="Dotted world map with arcs from African countries to the countries where listed researchers work.">
+    <div class="legend"><span><i style="background:#1a583c"></i>African tie</span><span><i style="background:#3a6ea5"></i>Where they work</span><span>Arcs: from tie to workplace</span></div>
+
+    <p class="quote">Other directories start from a sign-up form. DiAfriScholars starts from the evidence: if we cannot show where a fact comes from, we do not publish it.</p>
+
+    <div class="facts">
+        <div class="fact"><div class="n">54</div><div class="t">African countries in scope, not one</div></div>
+        <div class="fact"><div class="n">22</div><div class="t">disciplines, from physics and medicine to economics, law and the arts</div></div>
+        <div class="fact"><div class="n">Every</div><div class="t">career stage, from PhD student to professor and industry researcher</div></div>
+    </div>
+
+    <div class="folio"><span>What sets us apart · December 2026</span><span>1</span></div>
+</section>
+
+<!-- ====================== 2. What sets us apart ====================== -->
+<section class="page page2">
+    <p class="eyebrow">What sets us apart</p>
+    <h2>Seven things no other African directory combines</h2>
+
+    <div class="compact">
+        <div class="item"><div class="num">01</div><div><h3>Built for the diaspora</h3><p>Researchers working outside Africa with a documented African tie, searchable by where they studied: a bachelor's in Nigeria, a lab in Canada today.</p></div></div>
+        <div class="item"><div class="num">02</div><div><h3>Evidence on every entry</h3><p>A public source for the current role and one for the African tie, with the exact words quoted and the date checked. A name is never evidence.</p></div></div>
+        <div class="item"><div class="num">03</div><div><h3>We find people</h3><p>Open scholarly records and public conference committees point us to candidates, so the directory is not limited to people who signed up. A person reviews every one.</p></div></div>
+        <div class="item"><div class="num">04</div><div><h3>Every stage, every discipline</h3><p>PhD students, postdocs, industry researchers and professors, in the sciences, social sciences, humanities and the arts.</p></div></div>
+        <div class="item"><div class="num">05</div><div><h3>Open by default</h3><p>The whole directory downloads as JSON or CSV under CC BY 4.0, and the code is public on GitHub.</p></div></div>
+        <div class="item"><div class="num">06</div><div><h3>Connect <span class="tag">Opening soon</span></h3><p>Researchers say if they are open to supervising, mentoring or examining. Only they can set it, after signing in with ORCID.</p></div></div>
+        <div class="item wide"><div class="num">07</div><div><h3>Privacy by design</h3><p>No email addresses published. Suggestions reviewed privately. Anyone can ask for a correction, and a removal is permanent.</p></div></div>
+    </div>
+
+    <p class="eyebrow" style="margin-top:9mm">Side by side</p>
+    <table>
+        <thead>
+            <tr><th></th><th class="us">DiAfriScholars</th><th>Self-registered directories</th><th>National registries</th><th>Fellowship rosters</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Focused on researchers abroad</td><td class="us">Yes</td><td class="p">Partly</td><td class="n">No</td><td class="y">Yes</td></tr>
+            <tr><td>Sources shown on every entry</td><td class="us">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+            <tr><td>Includes people who never signed up</td><td class="us">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+            <tr><td>PhD students to professors</td><td class="us">Yes</td><td class="p">Varies</td><td class="p">Varies</td><td class="n">Faculty only</td></tr>
+            <tr><td>Search by where they studied</td><td class="us">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+            <tr><td>Whole dataset downloadable</td><td class="us">Yes</td><td class="n">No</td><td class="n">No</td><td class="p">Partly</td></tr>
+        </tbody>
+    </table>
+    <p class="note">Based on public information about services such as the African Scientists Directory, national diaspora registries (for example Nigeria's NiDCOM registry) and the Carnegie African Diaspora Fellowship Program roster, as of December 2026. Individual services differ; we welcome corrections.</p>
+
+    <div class="folio"><span>DiAfriScholars · github.com/elijahadejumo/DiAfriScholars</span><span>2</span></div>
+</section>
+
+</body>
+</html>
