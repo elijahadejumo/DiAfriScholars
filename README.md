@@ -35,6 +35,8 @@ Set `CATALOG_SAMPLE_DATA=true` in `.env` to show the "fictional sample data" ban
 
 Run the tests with `php artisan test`.
 
+To put it online, see [DEPLOY.md](DEPLOY.md) (Hostinger VPS with CloudPanel, auto-deploy from GitHub).
+
 ## Admin
 
 Create a maintainer account, then sign in at `/admin/login`:
