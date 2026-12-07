@@ -6,8 +6,8 @@ Throughout, replace `SERVER_IP` with the VPS's IP address (hPanel → VPS → Ov
 
 | What | Where |
 |---|---|
-| Site folder on the server | `/home/diafri/htdocs/diafrischolars.com` |
-| Site user | `diafri` |
+| Site folder on the server | `/home/diafrischolars/htdocs/diafrischolars.com` |
+| Site user | `diafrischolars` |
 | PHP | 8.5 (8.4 also works; the commands below then use `php8.4`, and set `PHP_BIN=php8.4` for the deploy script) |
 | Database | SQLite, `database/database.sqlite` (not in git) |
 | Settings | `.env` on the server (not in git); template in `.env.production.example` |
@@ -35,18 +35,14 @@ dig +short www.diafrischolars.com
 Open `https://SERVER_IP:8443` and sign in.
 
 1. **Sites → Add Site → Create a PHP Site**
-2. **Application:** Laravel (the newest version listed). **Domain Name:** `diafrischolars.com`. **PHP Version:** 8.5. **Site User:** `diafri`, with a strong password saved in your password manager.
-3. Open the site → **Vhost**. Make sure the `server_name` line lists both names, and save:
-   ```
-   server_name diafrischolars.com www.diafrischolars.com;
-   ```
-   (The app itself redirects `www.` and any other address to `https://diafrischolars.com`.)
-4. Site → **SSH/FTP** → add your SSH public key to the `diafri` user. On your Mac, `cat ~/.ssh/id_ed25519.pub | pbcopy` copies it.
+2. **Application:** Laravel (the newest version listed). **Domain Name:** `diafrischolars.com`. **PHP Version:** 8.5. **Site User:** `diafrischolars`, with a strong password saved in your password manager.
+3. Leave the **Vhost** as CloudPanel made it. It already sends `www.diafrischolars.com` to `https://diafrischolars.com`; adding `www` to the main `server_name` line causes a redirect loop.
+4. Site → **SSH/FTP** → add your SSH public key to the `diafrischolars` user. On your Mac, `cat ~/.ssh/id_ed25519.pub | pbcopy` copies it.
 
 ## 3. Install the code
 
 ```bash
-ssh diafri@SERVER_IP
+ssh diafrischolars@SERVER_IP
 
 cd ~/htdocs
 rm -rf diafrischolars.com
@@ -66,13 +62,13 @@ The database (scholars, private review queue, your admin account) lives only on 
 ```bash
 php artisan db:snapshot --keep=14                       # a clean copy of the live database
 scp "$(ls -t storage/app/private/backups/database-*.sqlite | head -1)" \
-    diafri@SERVER_IP:htdocs/diafrischolars.com/database/database.sqlite
+    diafrischolars@SERVER_IP:htdocs/diafrischolars.com/database/database.sqlite
 
 npm run build
-scp -r public/build diafri@SERVER_IP:htdocs/diafrischolars.com/public/
+scp -r public/build diafrischolars@SERVER_IP:htdocs/diafrischolars.com/public/
 
 # Approved uploaded photos, if there are any yet:
-[ -d storage/app/public ] && scp -r storage/app/public diafri@SERVER_IP:htdocs/diafrischolars.com/storage/app/
+[ -d storage/app/public ] && scp -r storage/app/public diafrischolars@SERVER_IP:htdocs/diafrischolars.com/storage/app/
 ```
 
 Then **on the server**:
@@ -95,7 +91,7 @@ CloudPanel → the site → **SSL/TLS** → **Actions → New Let's Encrypt Cert
 CloudPanel → the site → **Cron Jobs → Add Cron Job**: every minute (`* * * * *`), command:
 
 ```
-php8.5 /home/diafri/htdocs/diafrischolars.com/artisan schedule:run >> /dev/null 2>&1
+php8.5 /home/diafrischolars/htdocs/diafrischolars.com/artisan schedule:run >> /dev/null 2>&1
 ```
 
 This runs the daily database snapshot (02:30) and takes lapsed Connect entries off profiles. `php8.5 artisan schedule:list` shows what is scheduled.
@@ -116,7 +112,7 @@ Then sign in at `https://diafrischolars.com/admin/login`.
 
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/diafri_deploy -N "" -C "github-actions-deploy"
-cat ~/.ssh/diafri_deploy.pub | pbcopy      # add this in CloudPanel → site → SSH/FTP, user diafri
+cat ~/.ssh/diafri_deploy.pub | pbcopy      # add this in CloudPanel → site → SSH/FTP, user diafrischolars
 ssh-keyscan SERVER_IP                      # copy the output for DEPLOY_KNOWN_HOSTS
 ```
 
@@ -125,8 +121,8 @@ ssh-keyscan SERVER_IP                      # copy the output for DEPLOY_KNOWN_HO
 | Secret | Value |
 |---|---|
 | `DEPLOY_HOST` | `SERVER_IP` |
-| `DEPLOY_USER` | `diafri` |
-| `DEPLOY_PATH` | `/home/diafri/htdocs/diafrischolars.com` |
+| `DEPLOY_USER` | `diafrischolars` |
+| `DEPLOY_PATH` | `/home/diafrischolars/htdocs/diafrischolars.com` |
 | `DEPLOY_SSH_KEY` | the whole contents of `~/.ssh/diafri_deploy` (the private key, without `.pub`) |
 | `DEPLOY_KNOWN_HOSTS` | the output of `ssh-keyscan SERVER_IP` |
 
@@ -167,7 +163,7 @@ In CloudPanel → **Admin Area → Security**, allow port 8443 (the CloudPanel l
 Long runs keep going after you disconnect if you start them inside `tmux`:
 
 ```bash
-ssh diafri@SERVER_IP
+ssh diafrischolars@SERVER_IP
 tmux new -s discovery
 cd ~/htdocs/diafrischolars.com
 php8.5 artisan pipeline:committees https://conf.researchr.org/home/icse-2027
