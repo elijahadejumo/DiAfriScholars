@@ -77,6 +77,22 @@ class ConnectTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_the_connect_page_shows_researchers_how_to_sign_in(): void
+    {
+        $this->get('/connect')->assertOk()
+            ->assertSee('For researchers')
+            ->assertSee('href="'.route('connect.sign-in').'"', false)
+            ->assertSee('How it works');
+
+        // Already signed in: straight to their settings instead.
+        $this->signedIn()->get('/connect')->assertSee('Your Connect settings');
+
+        config(['connect.sign_in' => false]);
+        $this->get('/connect')->assertOk()
+            ->assertSee('Sign-in opening soon')
+            ->assertDontSee('href="'.route('connect.sign-in').'"', false);
+    }
+
     public function test_cancelling_at_orcid_changes_nothing(): void
     {
         $this->withSession(['connect.state' => 's'])->get('/contribute/orcid/callback?error=access_denied&state=s')
