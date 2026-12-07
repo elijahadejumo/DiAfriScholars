@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DiAfriScholars flier: From Timbuktu to the world</title>
+<!--
+  Source for DiAfriScholars-Flier.pdf and DiAfriScholars-Flier.png (A4).
+  Rebuild from this folder:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+      --print-to-pdf=DiAfriScholars-Flier.pdf index.html
+  Image: Timbuktu manuscripts on astronomy and mathematics, photo by Elias Altmimi (EurAstro: Mission to Mali),
+  public domain, https://commons.wikimedia.org/wiki/File:Timbuktu-manuscripts-astronomy-mathematics.jpg
+-->
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-400.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-600.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; src: url(fonts/source-serif-600.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: italic; src: url(fonts/source-serif-400-italic.woff2) format("woff2"); }
+
+:root {
+    --ink: #14211c; --body: #34433d; --muted: #5f6e68; --line: #e3e8e5; --mist: #f6f8f7;
+    --f50: #eff6f2; --f100: #d9ebe1; --f200: #b3d6c3; --f300: #82b99c; --f500: #2f7d57; --f600: #226b49; --f700: #1a583c; --f800: #144631; --f900: #0e3424;
+    --o50: #eff4fa; --o100: #dbe6f3; --o500: #3a6ea5; --o600: #2c5b8e;
+    --sand: #e9d9b4;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--body); }
+.sheet { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.serif { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; }
+
+/* ---------- Hero: the manuscripts ---------- */
+.hero { position: relative; overflow: hidden; height: 116mm; color: #fff; padding: 13mm 15mm 11mm; display: flex; flex-direction: column; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url(images/timbuktu-manuscripts-astronomy-mathematics.jpg) 96% 24% / 168% auto no-repeat; filter: saturate(.85); }
+.hero::after { content: ""; position: absolute; inset: 0;
+    background:
+        linear-gradient(180deg, rgba(14,52,36,.35) 0%, rgba(14,52,36,.55) 38%, rgba(14,52,36,.93) 78%, #0e3424 100%),
+        linear-gradient(90deg, rgba(14,52,36,.55) 0%, rgba(14,52,36,0) 70%); }
+.hero > * { position: relative; z-index: 1; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 2.6mm; font-family: "Source Serif 4", serif; font-weight: 600; font-size: 14pt; color: #fff; }
+.logo b { font-weight: 600; color: var(--f200); }
+.mark { width: 8.5mm; height: 8.5mm; border-radius: 2mm; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); display: grid; place-items: center; backdrop-filter: blur(2px); }
+.live { font-size: 7.5pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--f900); background: var(--f200); border-radius: 99px; padding: 1.6mm 3.6mm; display: flex; align-items: center; gap: 1.8mm; }
+.live i { width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--f700); box-shadow: 0 0 0 1mm rgba(26,88,60,.25); }
+.hero h1 { margin-top: auto; font-family: "Source Serif 4", serif; font-weight: 600; font-size: 42pt; line-height: .98; letter-spacing: -.015em; color: #fff; }
+.hero h1 em { display: block; font-style: italic; font-weight: 400; color: var(--sand); }
+.hero .lede { margin-top: 4.5mm; max-width: 158mm; font-size: 10.8pt; line-height: 1.5; color: #e3efe8; }
+.hero .lede b { color: #fff; font-weight: 600; }
+
+/* ---------- What we built ---------- */
+.built { padding: 8mm 15mm 0; }
+.eyebrow { font-size: 7.5pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--f700); }
+.built h2 { font-family: "Source Serif 4", serif; font-weight: 600; font-size: 19pt; color: var(--ink); margin-top: 1.5mm; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 5mm; }
+.item { border: 1px solid var(--line); border-radius: 3mm; padding: 3.4mm 3.8mm 3.6mm; background: #fff; }
+.item .ic { width: 8.5mm; height: 8.5mm; border-radius: 2.2mm; background: var(--f50); display: grid; place-items: center; }
+.item h3 { font-size: 9.4pt; font-weight: 600; color: var(--ink); margin-top: 2.2mm; }
+.item p { font-size: 7.8pt; line-height: 1.45; margin-top: 1mm; color: var(--body); }
+.item.new { border-color: var(--f200); background: var(--f50); }
+.item.new .ic { background: #fff; }
+.badge { display: inline-block; margin-left: 1.2mm; font-size: 6pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--f800); background: var(--f200); border-radius: 1mm; padding: .3mm 1.3mm; vertical-align: 1px; }
+
+/* ---------- Map ---------- */
+.journeys { display: grid; grid-template-columns: 1.55fr 1fr; gap: 7mm; align-items: center; padding: 6mm 15mm 6mm; }
+.journeys img { width: 100%; display: block; }
+.journeys h3 { font-family: "Source Serif 4", serif; font-weight: 600; font-size: 13.5pt; line-height: 1.2; color: var(--ink); }
+.journeys p { font-size: 8.8pt; line-height: 1.5; margin-top: 2.2mm; }
+.legend { display: flex; gap: 4mm; margin-top: 3mm; font-size: 7.2pt; color: var(--muted); }
+.legend i { display: inline-block; width: 2.2mm; height: 2.2mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -.2mm; }
+
+/* ---------- Call to action ---------- */
+.cta { margin-top: auto; background: var(--f800); color: #e8f2ec; padding: 7mm 15mm 6.5mm; display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: center; position: relative; }
+.cta::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.2mm; background: linear-gradient(90deg, var(--f500), var(--o500)); }
+.verbs { display: flex; flex-wrap: wrap; gap: 2mm; }
+.verbs span { font-size: 8.6pt; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; padding: 1.4mm 3.4mm; }
+.url { font-family: "Source Serif 4", serif; font-weight: 600; font-size: 24pt; color: #fff; margin-top: 4mm; letter-spacing: -.01em; }
+.url small { display: block; font-family: Inter, sans-serif; font-weight: 400; font-size: 8.4pt; color: #b9d6c5; letter-spacing: 0; margin-top: 1mm; }
+.qr { background: #fff; border-radius: 3mm; padding: 2.6mm; text-align: center; }
+.qr img { width: 25mm; height: 25mm; display: block; }
+.qr span { display: block; font-size: 6.6pt; font-weight: 600; color: var(--f800); margin-top: 1.4mm; letter-spacing: .04em; }
+.credit { background: var(--f900); color: #8fb3a0; font-size: 6.4pt; padding: 2.2mm 15mm; display: flex; justify-content: space-between; gap: 6mm; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="top">
+            <div class="logo"><span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><span>DiAfri<b>Scholars</b></span></div>
+            <div class="live"><i></i>Now live</div>
+        </div>
+
+        <h1>From Timbuktu<em>to the world.</em></h1>
+        <p class="lede">Six centuries ago, the scholars of Timbuktu charted the stars by hand. Today Africa’s researchers teach, discover and lead on every continent. <b>DiAfriScholars is the open, evidence-backed directory that helps you find them.</b></p>
+    </section>
+
+    <!-- What we built -->
+    <section class="built">
+        <p class="eyebrow">What we built</p>
+        <h2>A directory you can trust, open to everyone</h2>
+        <div class="grid">
+            <div class="item">
+                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a583c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                <h3>Evidence on every profile</h3>
+                <p>A public source for each person’s role and African tie, quoted and dated. A name is never evidence.</p>
+            </div>
+            <div class="item">
+                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a583c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20V12M22 20H2M20 20V5"/></svg></div>
+                <h3>Every career stage</h3>
+                <p>PhD students, postdocs, industry researchers and professors, not only the famous few.</p>
+            </div>
+            <div class="item">
+                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a583c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5zM4 19.5A2 2 0 0 0 6 22h13"/><path d="M9 7h6M9 11h6"/></svg></div>
+                <h3>22 disciplines</h3>
+                <p>From physics, computing and medicine to economics, law, history and the arts.</p>
+            </div>
+            <div class="item">
+                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a583c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></div>
+                <h3>All 54 African countries</h3>
+                <p>Search by African tie, by where someone studied, and by where they work today.</p>
+            </div>
+            <div class="item new">
+                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a583c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M10.5 10.5l3 3M15 5h4v4M5 15v4h4"/></svg></div>
+                <h3>Connect <span class="badge">New</span></h3>
+                <p>Find researchers open to mentoring, examining or collaborating. Set by them, signed in with ORCID.</p>
+            </div>
+            <div class="item">
+                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a583c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+                <h3>Open by default</h3>
+                <p>Download the whole directory under CC BY 4.0. The code is public on GitHub.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journeys -->
+    <section class="journeys">
+        <img src="images/world-map.svg" alt="Dotted world map with arcs from African countries to the countries where listed researchers work.">
+        <div>
+            <p class="eyebrow">Every arc is a journey</p>
+            <h3>From an African tie to a lab, a hospital or a lecture hall abroad.</h3>
+            <p>Each line on the map is a real, documented path, drawn from the profiles in the directory.</p>
+            <div class="legend"><span><i style="background:#1a583c"></i>African tie</span><span><i style="background:#3a6ea5"></i>Where they work</span></div>
+        </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta">
+        <div>
+            <div class="verbs"><span>Find a researcher</span><span>Add a scholar</span><span>Say what you’re open to</span></div>
+            <p class="url">diafrischolars.com<small>Open, free, and evidence-backed. Know someone who belongs here? Add them in five minutes.</small></p>
+        </div>
+        <div class="qr"><img src="images/qr-diafrischolars.svg" alt="QR code for https://diafrischolars.com"><span>SCAN TO VISIT</span></div>
+    </section>
+    <div class="credit"><span>Cover: Timbuktu manuscripts on astronomy and mathematics. Photo: Elias Altmimi (EurAstro), public domain, via Wikimedia Commons.</span><span>github.com/elijahadejumo/DiAfriScholars</span></div>
+</div>
+</body>
+</html>
