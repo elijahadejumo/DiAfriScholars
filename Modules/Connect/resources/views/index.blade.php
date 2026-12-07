@@ -16,7 +16,9 @@
     ])
 
     <div class="container-page py-10">
-        <nav class="flex flex-wrap gap-2" aria-label="Open to">
+        @include('connect::partials.researcher-cta')
+
+        <nav class="mt-8 flex flex-wrap gap-2" aria-label="Open to">
             <a href="{{ $with(['open_to' => null]) }}" @class(['chip', 'border-forest-300 bg-forest-50 text-forest-800' => $active === ''])>Anything <span class="ml-1 text-muted tabular-nums">{{ $total }}</span></a>
             @foreach (OpenTo::cases() as $o)
                 <a href="{{ $with(['open_to' => $o->value]) }}" @class(['chip', 'border-forest-300 bg-forest-50 text-forest-800' => $active === $o->value])>{{ $o->label() }} <span class="ml-1 text-muted tabular-nums">{{ $counts[$o->value] }}</span></a>
@@ -46,7 +48,10 @@
         @if ($profiles->isEmpty())
             <div class="mt-10 rounded-lg border border-dashed border-line p-10 text-center">
                 <p class="font-serif text-xl text-ink">{{ $total ? 'No one matches these filters yet.' : 'No researchers have joined Connect yet.' }}</p>
-                <p class="mt-2 text-body">Are you in the directory? <a href="{{ route('connect.start') }}" class="link">Say what you are open to</a>.</p>
+                <p class="mt-2 text-body">Are you a researcher in the directory? Be the first to say what you are open to.</p>
+                @if (app(\Modules\Connect\Services\OrcidSignIn::class)->configured())
+                    <div class="mt-5 flex justify-center">@include('connect::partials.orcid-button')</div>
+                @endif
             </div>
         @else
             <ul class="mt-8 grid gap-4 md:grid-cols-2">
@@ -75,6 +80,5 @@
             <div class="mt-8">{{ $profiles->links() }}</div>
         @endif
 
-        <p class="mt-10 text-sm text-muted">Are you in the directory? <a href="{{ route('connect.start') }}" class="link">Add or change what you are open to</a>.</p>
     </div>
 </x-catalog::layouts.app>
