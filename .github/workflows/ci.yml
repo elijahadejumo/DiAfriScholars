@@ -18,6 +18,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false        # let every PHP version report, even if one fails
       matrix:
         php: ['8.4', '8.5']   # the server runs 8.5; 8.4 is the oldest supported
     name: test (PHP ${{ matrix.php }})
