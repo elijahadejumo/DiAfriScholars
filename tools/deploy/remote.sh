@@ -18,6 +18,8 @@ trap '"$PHP" artisan up' EXIT     # always bring the site back, even if a step f
 git fetch --quiet origin main
 git reset --hard "$SHA"
 
+mkdir -p resources/views    # Laravel's default view path; this app keeps its views in Modules/
+
 "$PHP" "$COMPOSER" install --no-dev --optimize-autoloader --no-interaction --no-progress
 
 if [ -d public/build-next ]; then
