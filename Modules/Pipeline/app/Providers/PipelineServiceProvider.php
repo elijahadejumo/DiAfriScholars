@@ -3,6 +3,7 @@
 namespace Modules\Pipeline\Providers;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Modules\Pipeline\Console\BuildAfricanInstitutions;
 use Modules\Pipeline\Console\DiscoverOrcidAlumni;
 use Modules\Pipeline\Console\EnrichLeads;
 use Modules\Pipeline\Console\ImportCommittees;
@@ -33,6 +34,7 @@ class PipelineServiceProvider extends ModuleServiceProvider
         DiscoverOrcidAlumni::class,
         SuggestPhotos::class,
         ImportCommittees::class,
+        BuildAfricanInstitutions::class,
     ];
 
     /**

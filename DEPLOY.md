@@ -169,3 +169,22 @@ cd ~/htdocs/diafrischolars.com
 php8.5 artisan pipeline:committees https://conf.researchr.org/home/icse-2027
 # Detach with Ctrl+B then D; come back later with: tmux attach -t discovery
 ```
+
+`pipeline:committees` reads several kinds of committee page; pass as many as you like in one run:
+
+| Site | Example URL | Photos |
+|---|---|---|
+| researchr (ICSE, FSE, ASE, MSR…) | `https://conf.researchr.org/home/fse-2027` (every committee) or one `/committee/…` page | yes |
+| USENIX (Security, NSDI, OSDI, ATC) | `https://www.usenix.org/conference/usenixsecurity26/call-for-papers` | no |
+| CHI | `https://chi2026.acm.org/selecting-a-subcommittee/` and `…/organizing-committee/` | organizers only |
+| INFOCOM and similar lists | `https://infocom2026.ieee-infocom.org/committees` | no |
+
+Add `--dry-run` to see who would be added without saving. People already in the queue, in the
+directory or on the suppression list are skipped, matched by ORCID iD or by name and institution.
+People checked in the last 180 days are skipped too (`--recheck` checks them again).
+
+When ORCID shows no African tie, the person's own website is read too (the "Personal website" on
+their researchr profile, or the links on their ORCID record): a degree or job at an African
+institution, or being born or raised in an African country, makes a lead, with the line found
+quoted in the review queue. African institutions are recognised from a list built from OpenAlex;
+refresh it now and then with `php8.5 artisan pipeline:african-institutions`.

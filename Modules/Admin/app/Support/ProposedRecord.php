@@ -43,7 +43,7 @@ class ProposedRecord
         }
 
         if ($lead->tie_url) {
-            $evidence[] = ['url' => $lead->tie_url, 'supports' => $lead->tie_basis === 'education' ? 'education' : 'african tie', 'quote' => '', 'retrieved' => $today];
+            $evidence[] = ['url' => $lead->tie_url, 'supports' => $lead->tie_basis === 'education' ? 'education' : 'african tie', 'quote' => $lead->raw['web_tie']['quote'] ?? '', 'retrieved' => $today];
         }
         foreach ($africanEducation as $e) {
             $evidence[] = ['url' => $orcidUrl, 'supports' => 'education', 'quote' => trim(($e['role'] ?? 'Degree').', '.$e['organization'], ', '), 'retrieved' => $today];

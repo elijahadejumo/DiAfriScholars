@@ -27,6 +27,28 @@ class OpenAlexClient
     }
 
     /**
+     * One page of institutions.
+     *
+     * @return array{results: array<int, array<string, mixed>>, next_cursor: ?string, count: int}
+     */
+    public function institutions(string $filter, string $cursor = '*'): array
+    {
+        $response = $this->http()->get('/institutions', $this->auth([
+            'filter' => $filter,
+            'select' => 'display_name,display_name_alternatives,country_code,international',
+            'per_page' => 200,
+            'cursor' => $cursor,
+        ]));
+        $response->throw();
+
+        return [
+            'results' => $response->json('results') ?? [],
+            'next_cursor' => $response->json('meta.next_cursor'),
+            'count' => (int) $response->json('meta.count'),
+        ];
+    }
+
+    /**
      * One page of authors.
      *
      * @return array{results: array<int, array<string, mixed>>, next_cursor: ?string, count: int}
