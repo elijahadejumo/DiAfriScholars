@@ -2,7 +2,9 @@
 
 namespace Modules\Admin\Providers;
 
+use App\Models\User;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Gate;
 use Modules\Admin\Console\CreateAdminUser;
 use Nwidart\Modules\Support\ModuleServiceProvider;
 
@@ -36,6 +38,15 @@ class AdminServiceProvider extends ModuleServiceProvider
         EventServiceProvider::class,
         RouteServiceProvider::class,
     ];
+
+    public function boot(): void
+    {
+        parent::boot();
+
+        // Only super admins add, change or remove admins, and read the activity log.
+        Gate::define('manage-admins', fn (User $user): bool => $user->isSuperAdmin() && ! $user->isDisabled());
+
+    }
 
     /**
      * Health indicators to register with nwidart/laravel-actuator.

@@ -25,7 +25,7 @@
 
     <section class="card p-5" data-photo-picker data-endpoint="{{ route('admin.photos.candidates') }}">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 class="font-sans text-sm font-semibold">Photo <span class="font-normal text-muted">(linked from its original site, never stored)</span></h2>
+            <h2 class="font-sans text-sm font-semibold">Photo <span class="font-normal text-muted">{{ empty($photoFile) ? '(linked from its original site, never stored)' : '(link to it on its original site, or upload a file)' }}</span></h2>
             <div class="flex gap-2">
                 @if (! empty($staffSearch))
                     <a href="{{ $staffSearch }}" target="_blank" rel="noopener" class="btn-secondary py-1.5 text-xs" title="Opens a web search limited to their institution’s website. Paste the page address into Homepage to scan it for a photo.">Find staff page ↗</a>
@@ -58,6 +58,13 @@
                     <input type="checkbox" name="remove_upload" value="1" class="mt-0.5 accent-forest-700">
                     <span><strong>Remove the stored photo.</strong> <span class="text-muted">This uploaded photo is shown instead of any linked one.</span></span>
                 </label>
+            </div>
+        @endif
+        @if (! empty($photoFile))
+            <div class="mt-4 rounded-md border border-dashed border-line p-3">
+                <label for="r-photo-file" class="field-label">Or upload a photo file</label>
+                <input id="r-photo-file" type="file" name="photo_file" accept="image/jpeg,image/png,image/webp" class="block w-full text-sm text-body file:mr-3 file:rounded-md file:border-0 file:bg-forest-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-forest-800 hover:file:bg-forest-100">
+                <p class="mt-1.5 text-xs text-muted">JPEG, PNG or WebP, up to 5 MB. It is resized and stripped of hidden data (such as location) before it is stored, and is shown instead of a linked photo.</p>
             </div>
         @endif
         <p class="mt-3 hidden text-xs text-muted" data-photo-status></p>
