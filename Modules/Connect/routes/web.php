@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Admin\Http\Middleware\RecordAdminActivity;
 use Modules\Connect\Http\Controllers\AdminController;
 use Modules\Connect\Http\Controllers\ConnectController;
 use Modules\Connect\Http\Controllers\DashboardController;
@@ -26,7 +27,7 @@ Route::middleware(RequireOrcidSession::class)->prefix('connect/me')->group(funct
 });
 
 // Maintainers: hide on misuse only.
-Route::middleware('auth')->prefix('admin/connect')->name('admin.connect.')->group(function () {
+Route::middleware(['auth', RecordAdminActivity::class])->prefix('admin/connect')->name('admin.connect.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
     Route::post('/{profile}/hide', [AdminController::class, 'hide'])->name('hide');
     Route::post('/{profile}/unhide', [AdminController::class, 'unhide'])->name('unhide');

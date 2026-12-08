@@ -96,7 +96,8 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
-            'expire' => 60,
+            // Sign-up and new-password links are handed over by a super admin, not emailed: allow 48 hours.
+            'expire' => 2880,
             'throttle' => 60,
         ],
     ],

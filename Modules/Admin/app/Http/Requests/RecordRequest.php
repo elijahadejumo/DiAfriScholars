@@ -52,6 +52,8 @@ class RecordRequest extends FormRequest
             // Photos are linked, never stored. HTTPS only, so pages never show mixed content.
             'photo_url' => ['nullable', 'url:https', 'max:2048'],
             'photo_source' => ['nullable', 'url:http,https', 'max:2048'],
+            // A photo file chosen by an admin on the add or edit page. Re-encoded before it is stored.
+            'photo_file' => ['nullable', 'file', 'image', 'mimes:jpeg,png,webp', 'max:5120'],
             'use_upload' => ['nullable', 'boolean'],
             'remove_upload' => ['nullable', 'boolean'],
             'education' => ['array'],
@@ -71,6 +73,8 @@ class RecordRequest extends FormRequest
     {
         return [
             'photo_url.url' => 'The photo must be an https:// image address.',
+            'photo_file.mimes' => 'The photo must be a JPEG, PNG or WebP image.',
+            'photo_file.max' => 'The photo must be smaller than 5 MB.',
         ];
     }
 

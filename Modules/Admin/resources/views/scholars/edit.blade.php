@@ -6,16 +6,16 @@
     </div>
 
     <div class="mt-6 grid gap-6 xl:grid-cols-12">
-        <form method="post" action="{{ route('admin.scholars.update', $scholar) }}" class="xl:col-span-8">
+        <form method="post" action="{{ route('admin.scholars.update', $scholar) }}" enctype="multipart/form-data" class="xl:col-span-8">
             @csrf @method('PUT')
-            @include('admin::partials.record-form', ['record' => $record, 'scholarPhotoPath' => $scholar->photo_path, 'staffSearch' => $staffSearch])
+            @include('admin::partials.record-form', ['record' => $record, 'scholarPhotoPath' => $scholar->photo_path, 'staffSearch' => $staffSearch, 'photoFile' => true])
             <div class="sticky bottom-0 mt-6 flex items-center gap-3 border-t border-line bg-mist/95 py-4 backdrop-blur">
                 <button class="btn-primary px-6">Save changes</button>
                 <p class="text-xs text-muted">Saving marks the record as verified today.</p>
             </div>
         </form>
         <aside class="xl:col-span-4">
-            <form method="post" action="{{ route('admin.scholars.destroy', $scholar) }}" class="card space-y-3 border-red-200 p-5" onsubmit="return confirm('Delete this profile and suppress the person permanently?')">
+            <form method="post" action="{{ route('admin.scholars.destroy', $scholar) }}" id="remove" class="card space-y-3 border-red-200 p-5 xl:sticky xl:top-6" onsubmit="return confirm('Delete this profile and suppress the person permanently?')">
                 @csrf @method('DELETE')
                 <h2 class="font-sans text-sm font-semibold text-red-800">Remove profile</h2>
                 <p class="text-sm text-muted">Deletes the profile and adds the person to the suppression list, so no import or submission adds them again.</p>

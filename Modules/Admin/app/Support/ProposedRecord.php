@@ -91,6 +91,27 @@ class ProposedRecord
         ];
     }
 
+    /**
+     * An empty record for adding a researcher by hand.
+     *
+     * @return array<string, mixed>
+     */
+    public static function blank(): array
+    {
+        $today = now()->toDateString();
+
+        return [
+            'name' => '', 'orcid' => '', 'openalex' => '', 'track' => Track::Faculty->value, 'rank' => '',
+            'organization' => '', 'organization_ror' => '', 'country' => '', 'unit' => '',
+            'tie_countries' => [], 'tie_basis' => [], 'fields' => [], 'education' => [], 'open_to' => [],
+            'homepage' => '', 'photo_url' => '', 'photo_source' => '',
+            'evidence' => [
+                ['url' => '', 'supports' => 'current role', 'quote' => '', 'retrieved' => $today],
+                ['url' => '', 'supports' => 'african tie', 'quote' => '', 'retrieved' => $today],
+            ],
+        ];
+    }
+
     /** @return array<string, mixed> */
     public static function fromScholar(Scholar $s): array
     {

@@ -10,6 +10,10 @@
         ...(Route::has('admin.connect.index') ? [['Connect', route('admin.connect.index'), 'admin.connect.*', null]] : []),
         ['Suppression list', route('admin.suppressions.index'), 'admin.suppressions.*', null],
     ];
+    $superNav = auth()->user()->can('manage-admins') ? [
+        ['Team', route('admin.team.index'), 'admin.team.*', null],
+        ['Activity', route('admin.activity.index'), 'admin.activity.*', null],
+    ] : [];
 @endphp
 
 <!DOCTYPE html>
@@ -44,11 +48,24 @@
                         @if ($badge)<span class="rounded-full bg-forest-700 px-2 py-0.5 text-xs text-white tabular-nums">{{ number_format($badge) }}</span>@endif
                     </a>
                 @endforeach
+                @if ($superNav)
+                    <p class="hidden px-3 pt-4 pb-1 text-[11px] font-semibold tracking-wider text-muted uppercase lg:block">Super admin</p>
+                    @foreach ($superNav as [$label, $href, $pattern])
+                        <a href="{{ $href }}" @class([
+                            'flex shrink-0 items-center rounded-md px-3 py-2 text-sm font-medium',
+                            'bg-forest-50 text-forest-800' => request()->routeIs($pattern),
+                            'text-body hover:bg-mist hover:text-ink' => ! request()->routeIs($pattern),
+                        ])>{{ $label }}</a>
+                    @endforeach
+                @endif
             </nav>
-            <form method="post" action="{{ route('admin.logout') }}" class="hidden px-5 pt-6 lg:block">
+            <form method="post" action="{{ route('admin.logout') }}" class="flex items-center gap-3 border-t border-line px-5 py-3 lg:mt-6 lg:block lg:border-t-0 lg:py-0">
                 @csrf
-                <p class="text-xs text-muted">Signed in as {{ auth()->user()->name }}</p>
-                <button class="mt-1 text-xs font-medium text-ocean-600 hover:text-ocean-700">Sign out</button>
+                <p class="text-xs text-muted">Signed in as {{ auth()->user()->name }} <span class="text-forest-700">· {{ auth()->user()->roleLabel() }}</span></p>
+                <span class="flex gap-3 lg:mt-1">
+                    <a href="{{ route('admin.account.edit') }}" @class(['text-xs font-medium hover:text-ocean-700', 'text-forest-800' => request()->routeIs('admin.account.*'), 'text-ocean-600' => ! request()->routeIs('admin.account.*')])>My account</a>
+                    <button class="text-xs font-medium text-ocean-600 hover:text-ocean-700">Sign out</button>
+                </span>
             </form>
         </aside>
 
