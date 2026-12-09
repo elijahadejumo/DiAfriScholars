@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DiAfriScholars flier: Why join?</title>
+<!--
+  Source for DiAfriScholars-Join-Flier.pdf and DiAfriScholars-Join-Flier.png.
+  A5 portrait (prints on A4 with "fit to page": same proportions).
+  Rebuild from this folder:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+      --print-to-pdf=DiAfriScholars-Join-Flier.pdf join.html
+  Cover image: Timbuktu manuscripts on astronomy and mathematics, photo by Elias Altmimi (EurAstro: Mission to Mali),
+  public domain, https://commons.wikimedia.org/wiki/File:Timbuktu-manuscripts-astronomy-mathematics.jpg
+  images/qr-join.svg encodes https://diafrischolars.com/join
+-->
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-400.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-600.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 700; src: url(fonts/inter-700.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 800; src: url(fonts/inter-800.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 700; src: url(fonts/source-serif-700.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 700; font-style: italic; src: url(fonts/source-serif-700-italic.woff2) format("woff2"); }
+
+:root {
+    --f200: #b3d6c3; --f300: #82b99c; --f500: #2f7d57; --f700: #1a583c; --f800: #144631; --f900: #0e3424; --f950: #0a271b;
+    --o300: #8fb4dc; --o500: #3a6ea5;
+    --sand: #e9d9b4;
+}
+@page { size: 148mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, system-ui, sans-serif; color: #fff; }
+.sheet { width: 148mm; height: 210mm; position: relative; overflow: hidden; background: var(--f950); display: flex; flex-direction: column; }
+
+/* ---------- Hero ---------- */
+.hero { flex-shrink: 0; position: relative; overflow: hidden; height: 78mm; padding: 8mm 10mm 0; display: flex; flex-direction: column; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url(images/timbuktu-manuscripts-astronomy-mathematics.jpg) 92% 22% / 175% auto no-repeat; filter: saturate(.9) contrast(1.05); }
+.hero::after { content: ""; position: absolute; inset: 0 0 -1mm;
+    background:
+        linear-gradient(180deg, rgba(10,39,27,.30) 0%, rgba(10,39,27,.50) 35%, rgba(10,39,27,.92) 70%, var(--f950) 92%),
+        linear-gradient(90deg, rgba(10,39,27,.55) 0%, rgba(10,39,27,0) 75%); }
+.hero > * { position: relative; z-index: 1; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 2mm; font-family: "Source Serif 4", serif; font-weight: 700; font-size: 12pt; }
+.logo b { font-weight: 700; color: var(--f200); }
+.mark { width: 7mm; height: 7mm; border-radius: 1.8mm; background: var(--f700); display: grid; place-items: center; }
+.pill { font-size: 6.4pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--f950); background: var(--sand); border-radius: 99px; padding: 1.3mm 3mm; display: flex; align-items: center; gap: 1.5mm; }
+.pill i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #c0392b; box-shadow: 0 0 0 .8mm rgba(192,57,43,.25); }
+.eyebrow { margin-top: auto; font-size: 7.4pt; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--sand); }
+h1 { margin-top: 2mm; font-family: "Source Serif 4", serif; font-weight: 700; font-size: 38pt; line-height: .95; letter-spacing: -.02em; }
+h1 em { display: block; font-style: italic; color: var(--sand); }
+.sub { margin-top: 3.4mm; font-size: 9.8pt; line-height: 1.4; color: #d6e8dd; max-width: 120mm; }
+.sub b { color: #fff; font-weight: 700; }
+
+/* ---------- Why join ---------- */
+.why { flex-shrink: 0; padding: 4.4mm 10mm 0; display: grid; gap: 2.4mm; }
+.reason { display: grid; grid-template-columns: 11mm 1fr; gap: 3.6mm; align-items: center; }
+.ic { width: 11mm; height: 11mm; border-radius: 3mm; display: grid; place-items: center; background: var(--f700); }
+.reason.b .ic { background: var(--o500); }
+.reason.c .ic { background: var(--sand); }
+.reason h2 { font-weight: 800; font-size: 13pt; line-height: 1.1; letter-spacing: -.01em; }
+.reason p { font-size: 8.2pt; line-height: 1.38; color: #c5d9cd; margin-top: .7mm; }
+
+/* ---------- The future ---------- */
+.future { flex-shrink: 0; margin: 4.4mm 10mm 0; padding: 3.4mm 5mm 3.6mm; border-radius: 3mm; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-left: 1.4mm solid var(--sand); }
+.future .k { font-size: 6.4pt; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--sand); }
+.future p:not(.k) { margin-top: 1.4mm; font-family: "Source Serif 4", serif; font-weight: 700; font-size: 11.6pt; line-height: 1.22; }
+.future em { font-style: italic; color: var(--f200); }
+
+/* ---------- One minute ---------- */
+.steps { flex-shrink: 0; margin: 4mm 10mm 3.6mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
+.step { font-size: 7.4pt; line-height: 1.3; color: #d6e8dd; display: flex; gap: 1.8mm; align-items: flex-start; }
+.step b { flex-shrink: 0; width: 5mm; height: 5mm; border-radius: 50%; background: var(--f500); color: #fff; font-size: 7pt; font-weight: 800; display: grid; place-items: center; }
+.step strong { color: #fff; font-weight: 700; }
+
+/* ---------- Call to action ---------- */
+.cta { flex-shrink: 0; margin-top: auto; background: var(--sand); color: var(--f950); padding: 4.6mm 10mm 4.4mm; display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: center; position: relative; }
+.cta::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.2mm; background: linear-gradient(90deg, var(--f500), var(--o500)); }
+.cta .go { font-size: 6.8pt; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--f700); }
+.cta .url { font-family: "Source Serif 4", serif; font-weight: 700; font-size: 19pt; letter-spacing: -.015em; margin-top: .6mm; line-height: 1.05; }
+.cta .url span { color: var(--f700); }
+.cta .tagline { font-size: 7.4pt; font-weight: 600; margin-top: 1.4mm; color: var(--f800); }
+.qr { background: #fff; border-radius: 2.4mm; padding: 1.8mm; text-align: center; }
+.qr img { width: 22mm; height: 22mm; display: block; }
+.qr span { display: block; font-size: 5.6pt; font-weight: 800; letter-spacing: .1em; color: var(--f800); margin-top: .8mm; }
+.credit { position: absolute; right: 10mm; bottom: 1.2mm; font-size: 4.8pt; color: rgba(14,52,36,.55); }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+    <section class="hero">
+        <div class="top">
+            <div class="logo"><span class="mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><span>DiAfri<b>Scholars</b></span></div>
+            <div class="pill"><i></i>Join in 1 minute</div>
+        </div>
+        <p class="eyebrow">Why join?</p>
+        <h1>Build Africa’s<em>diaspora research network.</em></h1>
+        <p class="sub">For <b>African researchers in the diaspora</b>, from PhD students to professors. Every profile makes the network stronger.</p>
+    </section>
+
+    <section class="why">
+        <div class="reason">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+            <div><h2>Be found</h2><p>By students, collaborators and institutions looking for African expertise in your field.</p></div>
+        </div>
+        <div class="reason b">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span>
+            <div><h2>Give back</h2><p>Open to mentoring, supervising or examining? Say so, and the next generation can reach you.</p></div>
+        </div>
+        <div class="reason c">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a271b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg></span>
+            <div><h2>Be counted</h2><p>Every profile adds to the evidence that African talent leads research worldwide.</p></div>
+        </div>
+    </section>
+
+    <section class="future">
+        <p class="k">The future we are building</p>
+        <p>Africa’s whole research diaspora in <em>one open place</em>, one click away from the students and colleagues who need them.</p>
+    </section>
+
+    <section class="steps">
+        <div class="step"><b>1</b><span><strong>Sign in</strong> with LinkedIn or ORCID</span></div>
+        <div class="step"><b>2</b><span><strong>Confirm</strong> the African ties we find for you</span></div>
+        <div class="step"><b>3</b><span><strong>Go live</strong> once a maintainer checks it</span></div>
+    </section>
+
+    <section class="cta">
+        <div>
+            <p class="go">Join today &middot; scan or visit</p>
+            <p class="url">diafrischolars.com<span>/join</span></p>
+            <p class="tagline">Free &middot; Open data &middot; You stay in control</p>
+        </div>
+        <div class="qr"><img src="images/qr-join.svg" alt="QR code for https://diafrischolars.com/join"><span>SCAN TO JOIN</span></div>
+        <span class="credit">Cover: Timbuktu manuscripts. Photo: Elias Altmimi (EurAstro), public domain.</span>
+    </section>
+</div>
+</body>
+</html>
