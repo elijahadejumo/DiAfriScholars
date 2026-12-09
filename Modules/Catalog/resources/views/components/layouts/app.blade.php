@@ -65,7 +65,8 @@
 
             <div class="ml-auto hidden items-center gap-3 lg:flex">
                 <a href="{{ route('data.index') }}" class="text-sm font-medium text-body hover:text-ink">Open data</a>
-                <a href="{{ route('contribute.form') }}" class="btn-primary">Add a scholar</a>
+                <a href="{{ route('contribute.form') }}" class="text-sm font-medium text-body hover:text-ink">Add a scholar</a>
+                <a href="{{ route('join.start') }}" class="btn-primary">Join the directory</a>
             </div>
 
             <details class="group ml-auto lg:hidden">
@@ -79,7 +80,8 @@
                             <li><a href="{{ $href }}" class="block rounded-md px-3 py-2.5 font-medium text-ink hover:bg-mist">{{ $label }}</a></li>
                         @endforeach
                         <li><a href="{{ route('data.index') }}" class="block rounded-md px-3 py-2.5 font-medium text-ink hover:bg-mist">Open data</a></li>
-                        <li class="pt-2"><a href="{{ route('contribute.form') }}" class="btn-primary w-full">Add a scholar</a></li>
+                        <li><a href="{{ route('contribute.form') }}" class="block rounded-md px-3 py-2.5 font-medium text-ink hover:bg-mist">Add a scholar</a></li>
+                        <li class="pt-2"><a href="{{ route('join.start') }}" class="btn-primary w-full">Join the directory</a></li>
                     </ul>
                 </nav>
             </details>

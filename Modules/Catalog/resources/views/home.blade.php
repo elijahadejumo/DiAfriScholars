@@ -62,6 +62,15 @@
                     @endforeach
                     <a href="{{ route('fields.index') }}" class="text-sm text-ocean-600 hover:text-ocean-700">All disciplines →</a>
                 </div>
+
+                <a href="{{ route('join.start') }}" class="group mt-8 flex max-w-2xl items-center gap-4 rounded-xl border border-forest-200 bg-forest-50 px-5 py-4 transition-colors hover:border-forest-400">
+                    <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-forest-700 text-lg text-white" aria-hidden="true">+</span>
+                    <span class="flex-1">
+                        <span class="block font-semibold text-ink">Are you a researcher with ties to Africa?</span>
+                        <span class="block text-sm text-body">PhD student to professor: join in about a minute with LinkedIn or ORCID.</span>
+                    </span>
+                    <span class="font-medium text-forest-700 transition-transform group-hover:translate-x-0.5">Join →</span>
+                </a>
             </div>
 
             <aside class="lg:col-span-6 xl:pl-6" aria-label="Directory at a glance">
@@ -423,12 +432,13 @@
             <div class="lg:col-span-6">
                 <h2 id="contribute-title" class="text-3xl font-semibold text-white sm:text-4xl">Know a researcher who belongs here?</h2>
                 <p class="mt-4 max-w-xl leading-relaxed text-forest-100">
-                    Add a scholar, nominate a Scholar of the Month, or correct a profile. Every contribution goes through the same evidence checks and review.
+                    Join yourself, add a colleague, nominate a Scholar of the Month, or correct a profile. Every contribution goes through the same evidence checks and review.
                 </p>
             </div>
-            <div class="grid gap-3 sm:grid-cols-3 lg:col-span-6">
+            <div class="grid gap-3 sm:grid-cols-2 lg:col-span-6">
                 @foreach ([
-                    ['Add a scholar', 'Including yourself', route('contribute.form')],
+                    ['Join yourself', 'Sign in with LinkedIn or ORCID', route('join.start')],
+                    ['Add a colleague', 'With public links', route('contribute.form')],
                     ['Nominate a feature', 'For published scholars', route('contribute').'#nominate'],
                     ['Correct or remove', 'Handled privately', route('privacy').'#correct-or-remove'],
                 ] as [$label, $sub, $href])
