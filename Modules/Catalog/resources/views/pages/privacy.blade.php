@@ -20,6 +20,9 @@
             <h2>Photos</h2>
             <p>Photos are optional. Some profiles show a photo the person already uses publicly, such as on Wikimedia Commons or their staff page; we do not copy those, the profile links to the image on its original site and names that site. A photo can also be uploaded with a submission, with the uploader confirming they may share it. Uploads are re-saved to remove hidden data such as location, kept private until a maintainer approves them, and deleted if the submission is rejected or the profile removed. Anyone can ask for a photo to be removed with the “Correct or remove this profile” link.</p>
 
+            <h2>Joining with LinkedIn</h2>
+            <p>Researchers can add themselves by signing in with LinkedIn. LinkedIn shares only the person’s name, photo and email address. We keep the name and the domain of a verified email (such as gmu.edu), never the full address and never LinkedIn’s access token. If the person chooses, their LinkedIn photo is copied, cleaned of hidden data and kept privately until a maintainer approves the profile. To suggest their ties, we search ORCID and OpenAlex for public records under their name; the person chooses which, if any, are theirs.</p>
+
             <h2>Connect and signing in with ORCID</h2>
             <p>Researchers who are listed can say what they are open to, such as mentoring or examining, after signing in with ORCID. From ORCID we receive only the person’s ORCID iD and name, which are kept in a session cookie until they sign out; we do not keep ORCID’s access token. What they set is public on their profile until they switch it off, delete it, or it lapses after 12 months. A visitor who never signs in gets no cookie beyond the standard one that protects forms.</p>
 

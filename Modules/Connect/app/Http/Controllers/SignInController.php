@@ -32,7 +32,7 @@ class SignInController extends Controller
 
         $state = Str::random(40);
         $request->session()->put('connect.state', $state);
-        $request->session()->put('connect.next', $request->query('next') === 'form' ? 'form' : 'dashboard');
+        $request->session()->put('connect.next', in_array($request->query('next'), ['form', 'join'], true) ? $request->query('next') : 'dashboard');
 
         return redirect()->away($this->orcid->authorizeUrl($state));
     }
@@ -62,10 +62,13 @@ class SignInController extends Controller
         $request->session()->regenerate();
         $request->session()->put('connect.orcid', $person['orcid']);
         $request->session()->put('connect.name', $person['name']);
+        $request->session()->forget('join.records');
 
-        return $next === 'form'
-            ? redirect()->route('contribute.form', ['kind' => 'add', 'self' => 1])
-            : redirect()->route('connect.me');
+        return match ($next) {
+            'form' => redirect()->route('contribute.form', ['kind' => 'add', 'self' => 1]),
+            'join' => redirect()->route('join.me'),
+            default => redirect()->route('connect.me'),
+        };
     }
 
     public function signOut(Request $request): RedirectResponse

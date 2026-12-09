@@ -48,6 +48,29 @@ class AfricanInstitutions
         return null;
     }
 
+    /**
+     * Institutions whose name contains every word typed, for a search box.
+     *
+     * @return list<array{name: string, country: string}>
+     */
+    public function search(string $query, int $limit = 8): array
+    {
+        $words = array_filter(explode(' ', self::normalize($query)));
+        if (! $words || strlen(implode('', $words)) < 3) {
+            return [];
+        }
+
+        $found = [];
+        foreach ($this->names() as $key => $entry) {
+            if (! isset($found[$entry['name']]) && collect($words)->every(fn ($w) => str_contains(' '.$key, ' '.$w))) {
+                $found[$entry['name']] = $entry;
+            }
+        }
+
+        // Shortest names first: "University of Lagos" before "University of Lagos Teaching Hospital".
+        return collect($found)->sortBy(fn ($e) => strlen($e['name']))->take($limit)->values()->all();
+    }
+
     /** Usable names only: long enough and with at least one distinctive word. */
     public static function usable(string $name): bool
     {

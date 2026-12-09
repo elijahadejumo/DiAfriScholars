@@ -3,6 +3,10 @@
     use Modules\Scholars\Support\Countries;
 
     $sourceLabel = ['submission' => 'Form submission', 'orcid' => 'ORCID alumni discovery', 'openalex' => 'OpenAlex discovery', 'committee' => 'Conference committee', 'csv' => 'CSV upload'][$lead->source] ?? $lead->source;
+    $joinedWith = $lead->raw['joined_with'] ?? null;
+    if ($joinedWith) {
+        $sourceLabel = 'Joined with '.($joinedWith === 'linkedin' ? 'LinkedIn' : 'ORCID');
+    }
     $search = 'https://duckduckgo.com/?q='.rawurlencode('"'.$lead->name.'" '.($lead->current['organization'] ?? ''));
     $isOpen = in_array($lead->status, ['new', 'deferred'], true);
 @endphp
@@ -18,6 +22,7 @@
                 @if ($lead->kind !== 'add')<span class="tag bg-ocean-50 text-ocean-700">{{ ucfirst($lead->kind) }} request</span>@endif
                 @if ($lead->is_self)<span class="tag bg-forest-50 text-forest-800">Submitted by the person</span>@endif
                 @if ($lead->raw['orcid_signed_in'] ?? false)<span class="tag bg-forest-50 text-forest-800 ring-1 ring-forest-200">✓ Signed in with ORCID {{ $lead->orcid }}</span>@endif
+                @if ($joinedWith === 'linkedin')<span class="tag bg-forest-50 text-forest-800 ring-1 ring-forest-200">✓ Signed in with LinkedIn{{ ($lead->raw['email_domain'] ?? null) ? ' · verified email at '.$lead->raw['email_domain'] : '' }}</span>@endif
                 <span>· {{ ucfirst($lead->status) }}</span>
                 @if ($lead->reviewed_by)<span>· by {{ $lead->reviewed_by }} {{ $lead->reviewed_at?->diffForHumans() }}</span>@endif
             </p>
@@ -164,14 +169,14 @@
                 </section>
             @endif
 
-            @if ($lead->african_ties && $lead->source !== 'submission')
+            @if ($lead->african_ties && ($lead->source !== 'submission' || $joinedWith))
                 <section class="card p-5 text-sm">
                     <h2 class="font-sans text-sm font-semibold">African affiliations</h2>
                     <ul class="mt-3 space-y-1.5">
                         @foreach ($lead->african_ties as $t)
                             <li>{{ $t['institution'] ?? Countries::name($t['country']) }} · {{ Countries::name($t['country']) }}
                                 @if ($t['years'])<span class="text-muted">· {{ min($t['years']) }}{{ max($t['years']) != min($t['years']) ? '–'.max($t['years']) : '' }}</span>@endif
-                                <span class="text-xs text-muted">({{ $t['source'] }})</span></li>
+                                <span class="text-xs text-muted">({{ $t['source'] === 'self' ? 'stated by them' : $t['source'] }}{{ isset($t['kind']) ? ', '.str_replace('_', ' ', $t['kind']) : '' }})</span></li>
                         @endforeach
                     </ul>
                     @if ($lead->source === 'openalex' && ! $lead->africanEducation())
