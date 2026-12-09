@@ -155,3 +155,52 @@ document.querySelectorAll('[data-photo-picker]').forEach((picker) => {
         }
     });
 });
+
+// ---------- Join: confirm found ties, search African institutions ----------
+const joinForm = document.querySelector('[data-join-form]');
+
+if (joinForm) {
+    // Choosing a found record fills in where they are now, unless the person already typed something.
+    joinForm.querySelectorAll('input[name=record]').forEach((radio) => radio.addEventListener('change', () => {
+        [['organization', 'organization'], ['country', 'country'], ['fields', 'fields']].forEach(([field, key]) => {
+            const input = joinForm.querySelector(`[name=${field}]`);
+            if (input && (!input.value || input.dataset.filled === 'auto') && radio.dataset[key]) {
+                input.value = radio.dataset[key];
+                input.dataset.filled = 'auto';
+            }
+        });
+    }));
+
+    // Once the person edits a field, it is theirs: stop filling it in.
+    joinForm.querySelectorAll('[data-filled]').forEach((input) => input.addEventListener('input', () => delete input.dataset.filled));
+
+    const search = joinForm.querySelector('[data-institution-search]');
+    const list = document.getElementById(search?.getAttribute('list') ?? '');
+    const country = joinForm.querySelector('[name=tie_country]');
+    let found = [];
+    let timer;
+
+    search?.addEventListener('input', () => {
+        // Picking a suggestion sets the country too.
+        const picked = found.find((i) => i.name === search.value);
+        if (picked && country) country.value = picked.country;
+
+        clearTimeout(timer);
+        const q = search.value.trim();
+        if (q.length < 3 || picked) return;
+        timer = setTimeout(async () => {
+            try {
+                const res = await fetch(`${search.dataset.institutionSearch}?q=${encodeURIComponent(q)}`, { headers: { Accept: 'application/json' } });
+                found = res.ok ? await res.json() : [];
+                list.replaceChildren(...found.map((i) => {
+                    const option = document.createElement('option');
+                    option.value = i.name;
+                    option.label = i.country_name; // text only: never inject HTML
+                    return option;
+                }));
+            } catch {
+                found = [];
+            }
+        }, 250);
+    });
+}

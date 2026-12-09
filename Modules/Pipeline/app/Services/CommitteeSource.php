@@ -38,7 +38,8 @@ class CommitteeSource
 
         $html = $this->get($url);
         $host = parse_url($url, PHP_URL_SCHEME).'://'.parse_url($url, PHP_URL_HOST);
-        preg_match_all('#href="((?:'.preg_quote($host, '#').')?/committee/[^"?\#]+)"#', (string) $html, $m);
+        // Some conferences list their committees on their own domain (pldi27.sigplan.org, 2027.ecoop.org).
+        preg_match_all('#href="((?:https?://[^"/]+)?/committee/[^"?\#]+)"#', (string) $html, $m);
 
         return collect($m[1])
             ->map(fn ($u) => str_starts_with($u, 'http') ? $u : $host.$u)
@@ -224,7 +225,8 @@ class CommitteeSource
     {
         $host = (string) parse_url($url, PHP_URL_HOST);
 
-        return $host === 'conf.researchr.org' || str_ends_with($host, 'msrconf.org') || str_contains($host, 'researchr');
+        return $host === 'conf.researchr.org' || str_contains($host, 'researchr')
+            || preg_match('/(^|\.)(msrconf\.org|sigplan\.org|ecoop\.org|icse-conferences\.org)$/', $host) === 1;
     }
 
     /** The personal website listed on a researchr profile, if any. */

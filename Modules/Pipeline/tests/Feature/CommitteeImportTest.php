@@ -219,4 +219,18 @@ class CommitteeImportTest extends TestCase
         $this->assertStringContainsString('University of Port Harcourt', $lead->notes);
         $this->assertSame('University of Port Harcourt- 2015 - 2019', ProposedRecord::fromLead($lead)['evidence'][0]['quote']);
     }
+
+    public function test_committees_on_a_conferences_own_domain_are_followed(): void
+    {
+        Http::preventStrayRequests();
+        Http::fake(['conf.researchr.org/home/pldi-2027' => Http::response(
+            '<a href="https://pldi27.sigplan.org/committee/pldi-2027-papers-pldi-review-committee">Review</a>'
+            .'<a href="/committee/pldi-2027-organizing-committee">Organizing</a>'
+        )]);
+
+        $this->assertSame([
+            'https://pldi27.sigplan.org/committee/pldi-2027-papers-pldi-review-committee',
+            'https://conf.researchr.org/committee/pldi-2027-organizing-committee',
+        ], app(CommitteeSource::class)->committeeUrls('https://conf.researchr.org/home/pldi-2027'));
+    }
 }

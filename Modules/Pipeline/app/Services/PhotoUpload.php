@@ -32,6 +32,21 @@ class PhotoUpload
         return $path;
     }
 
+    /** Clean an image fetched from elsewhere (its raw bytes) and store it privately. Returns the private path. */
+    public function storePendingBytes(string $bytes): string
+    {
+        $tmp = (string) tempnam(sys_get_temp_dir(), 'photo');
+        try {
+            file_put_contents($tmp, $bytes);
+            $path = self::PENDING_DIR.'/'.Str::uuid().'.webp';
+            Storage::disk('local')->put($path, $this->clean($tmp));
+
+            return $path;
+        } finally {
+            @unlink($tmp);
+        }
+    }
+
     /** Move an approved upload to public storage. Returns the public path. */
     public function publish(string $pendingPath): string
     {

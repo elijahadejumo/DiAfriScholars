@@ -64,6 +64,9 @@
                             <label class="flex items-center gap-2"><input type="radio" name="is_self" value="0" class="accent-forest-700" @checked(old('is_self', $signedIn || request('self') ? '1' : '0') === '0')> No, I am suggesting someone else</label>
                         </div>
                         @error('is_self')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                        @unless ($scholar || $signedIn)
+                            <p class="mt-2 text-xs text-muted">Adding yourself? <a href="{{ route('join.start') }}" class="link">Join with LinkedIn or ORCID</a> instead: we look up your ties for you.</p>
+                        @endunless
                     </fieldset>
                     <div>
                         <label for="orcid" class="field-label">ORCID iD <span class="font-normal normal-case">(optional)</span></label>

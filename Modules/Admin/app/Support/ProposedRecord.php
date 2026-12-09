@@ -49,7 +49,7 @@ class ProposedRecord
             $evidence[] = ['url' => $orcidUrl, 'supports' => 'education', 'quote' => trim(($e['role'] ?? 'Degree').', '.$e['organization'], ', '), 'retrieved' => $today];
         }
         if (! $lead->tie_url && ! $africanEducation && $openalexUrl) {
-            foreach (array_slice($lead->african_ties ?? [], 0, 2) as $t) {
+            foreach (array_slice(array_values(array_filter($lead->african_ties ?? [], fn ($t) => ! empty($t['institution']) && ($t['source'] ?? 'openalex') === 'openalex')), 0, 2) as $t) {
                 $years = $t['years'] ? ' ('.min($t['years']).'–'.max($t['years']).')' : '';
                 $evidence[] = ['url' => $openalexUrl, 'supports' => 'african tie', 'quote' => 'Affiliated with '.$t['institution'].$years, 'retrieved' => $today];
             }
